@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+# conversations and feedback created while chatting
+conversation_*.json
+*.feedback.json
+chat*.json
