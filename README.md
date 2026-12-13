@@ -1,5 +1,7 @@
 # Sassy Chatbot: a tested conversation manager for the Claude API
 
+[![tests](https://github.com/ArturoX/sassy-chatbot/actions/workflows/tests.yml/badge.svg)](https://github.com/ArturoX/sassy-chatbot/actions/workflows/tests.yml)
+
 A small chatbot built around one class, `ConversationManager`, that keeps a conversation
 alive across restarts, stays inside a token budget, switches personas, and fails
 politely. The chat is the toy; the point of the project is the engineering around it:
@@ -93,7 +95,7 @@ rounds of summarization.
 - The feedback loop ran once, on two ratings. I did not measure whether it improves answers.
 - Conversations longer than about ten turns were not exercised.
 - Token counts use the API when available and a rough 4-characters-per-token estimate otherwise.
-- The CI workflow has not run yet (it needs the repository pushed to GitHub).
+- CI runs the offline tests and the mutation check only. The live evaluation needs an API key and is run by hand.
 
 ## How it was built
 
