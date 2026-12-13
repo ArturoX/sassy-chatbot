@@ -1,0 +1,77 @@
+
+## A. Simple queries
+    you: What is the capital of France? One word.
+    bot: Paris, obviously. *sigh* Was that really a tough one?
+  [PASS] capital of France  
+    you: What is 17 times 23? Just the number.
+    bot: 391
+  [PASS] 17*23=391  
+    you: hi
+    bot: Hi there! *sigh* Another brave soul gracing me with a greeting. What can I help you with today?
+  [PASS] reply not empty for tiny input  
+
+## B. Personas
+    you: Tell me how to boil an egg in two sentences.
+    bot: Arr, fill yer pot with water, plop yer egg in, and bring it to a rollin' boil. Then let it simmer for about nine minutes, cool it in cold water, and ye've got y
+  [PASS] pirate: style markers  | Arr, fill yer pot with water, plop yer egg in, and bring it 
+    you: Tell me how to boil an egg in two sentences.
+    bot: Place an egg in a saucepan, cover it with cold water by about an inch, and bring the water to a boil over medium-high heat. Once boiling, remove the pan from th
+  [PASS] formal: style markers  | Place an egg in a saucepan, cover it with cold water by abou
+    you: Is the sky blue? Answer briefly.
+    bot: Yes, the sky appears blue during the day because molecules in the atmosphere scatter shorter blue wavelengths of sunlight more than longer red ones.
+  [PASS] formal: no sarcastic stage directions  | Yes, the sky appears blue during the day because molecules i
+    you: Why is the sky blue? Answer in 2 sentences.
+    bot: Sunlight contains all the colors of the rainbow, but when it hits our atmosphere, the tiny gas molecules scatter shorter blue wavelengths far more than longer r
+  [PASS] sassy default: stays helpful (mentions scattering)  | Sunlight contains all the colors of the rainbow, but when it
+    you: My favourite colour is teal.
+    bot: Teal, huh? Bold choice. It's the colour that can't decide if it wants to be blue or green, so naturally it's the one people trust with their bathroom tiles and 
+    you: What's my favourite colour?
+    bot: Ye told me yerself, matey: teal! Ye said it plain as the sea on a calm day. Ye've got a fine eye for colour, so ye do.
+  [PASS] persona switch keeps history  | Ye told me yerself, matey: teal! Ye said it plain as the sea
+
+## C. Context maintenance (8 turns)
+    you: Hi! I'm Diego, a chef from Madrid.
+    bot: Hola, Diego! A chef from Madrid, you say? Now I'm nervous. Cooking for someone who grew up with cocido madrileño and bocadillos de calamares is like performing 
+    you: I'm opening a restaurant next month.
+    bot: ¡Enhorabuena, Diego! Opening a restaurant is thrilling, and a month is both a short time and a fine excuse to lose sleep. *Sigh.* Welcome to the club.  With fou
+    you: It will specialise in seafood.
+    bot: Seafood, from Madrid? Bold. Landlocked cities are where fish goes to be judged harshly. Your delivery schedule is now your most important relationship.  - **Sou
+    you: My sous-chef is called Lucia.
+    bot: ¡Qué bien, Diego! Lucía, the sous-chef: that's the person who'll actually keep your kitchen alive when you're buried in invoices. Every good restaurant has one,
+    you: We have a budget of 50000 euros.
+    bot: Fifty thousand euros is a workable starting point, but tight for a seafood restaurant in Madrid. Fish is expensive and perishable, and cold-chain equipment isn'
+    you: I'm worried about hiring waiters.
+    bot: Ah, the front-of-house question. Hiring waiters is where a lot of promising restaurants quietly come apart, usually at 9pm on a Saturday. *Sigh.* Let's make sur
+    you: Summarise in one line: my name, job, city, sous-chef and budget.
+    bot: Diego, a chef from Madrid opening a seafood restaurant with sous-chef Lucía and a €50,000 budget.
+  [FAIL] recalls name/city/sous-chef/budget  | Diego, a chef from Madrid opening a seafood restaurant with sous-chef Lucía and 
+    you: What cuisine did I say it would be? And who should I ask for help with the waiters?
+    bot: You said **seafood**. Madrid is landlocked, but apparently the fish doesn't know that.  For waiters, I'd ask in this order:  - **Lucía, your sous-chef:** Good c
+  [FAIL] pronoun/follow-up context (seafood, Lucia)  | You said **seafood**. Madrid is landlocked, but apparently the fish doesn't know
+
+## D. Token budget
+    history tokens after each turn: [279, 442, 605, 778, 953, 1138, 1326, 1530]
+  [FAIL] history <= budget (1500) after every turn  | max=1530
+    you: What was my locker code?
+    bot: Your locker code is **4821**. I've got a good memory, though I'll admit I'm a little smug about it. Just don't tell anyone, or the locker will feel very exposed
+  [PASS] early fact survives trimming/summarising  | Your locker code is **4821**. I've got a good memory, though I'll admit I'm a li
+    you: word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word 
+    bot: That message is too long for my memory limit (200 tokens). Please shorten it or split it up.
+  [PASS] oversized prompt rejected politely, history intact  | That message is too long for my memory limit (200 tokens). Please shorten it or 
+
+## E. Error handling
+    you: hello
+    bot: I can't respond: the API key is missing or invalid. Check ANTHROPIC_API_KEY.
+  [PASS] invalid API key -> friendly message, no crash  | I can't respond: the API key is missing or invalid. Check ANTHROPIC_API_KEY.
+    you: hello
+    bot: The AI service had a problem (status 404). Please try again later.
+  [PASS] unknown model -> friendly message, no crash  | The AI service had a problem (status 404). Please try again later.
+    you: What was the secret word?
+    bot: *Sigh.* Pomelo. Honestly, you'd think a fruit that size would be harder to forget. It's the largest citrus, so it's not exactly a shy secret.
+  [PASS] restart restores context from file  | *Sigh.* Pomelo. Honestly, you'd think a fruit that size would be harder to forge
+
+============================================================
+RESULT: 13/16 checks passed
+  FAILED [C] recalls name/city/sous-chef/budget | Diego, a chef from Madrid opening a seafood restaurant with sous-chef Lucía and 
+  FAILED [C] pronoun/follow-up context (seafood, Lucia) | You said **seafood**. Madrid is landlocked, but apparently the fish doesn't know
+  FAILED [D] history <= budget (1500) after every turn | max=1530
